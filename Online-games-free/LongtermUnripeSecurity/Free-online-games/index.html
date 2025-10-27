@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayWorld - Free Online Games</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">🎮</span>
+        <span class="logo-text">PlayWorld</span>
+      </div>
+      <div class="nav-menu">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#" class="nav-link">New Games</a>
+      </div>
+      <div class="nav-auth">
+        <button id="loginBtn" class="btn-login">Login</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Play Free Online Games</h1>
+    <p>Thousands of games to play instantly!</p>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search for games..." class="search-input">
+      <button class="search-btn">🔍</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <section id="categories" class="categories-section">
+      <h2>Categories</h2>
+      <div class="categories-grid">
+        <button class="category-btn active" data-category="all">All Games</button>
+        <button class="category-btn" data-category="racing">🏎️ Racing</button>
+        <button class="category-btn" data-category="action">⚔️ Action</button>
+        <button class="category-btn" data-category="puzzle">🧩 Puzzle</button>
+        <button class="category-btn" data-category="adventure">🗺️ Adventure</button>
+        <button class="category-btn" data-category="kids">👶 Kids</button>
+      </div>
+    </section>
+
+    <section class="games-section">
+      <h2 id="sectionTitle">Featured Games</h2>
+      <div id="gamesGrid" class="games-grid">
+        <div class="loading-spinner"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>PlayWorld</h3>
+        <p>Your favorite online gaming destination</p>
+      </div>
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="footer-column">
+        <h4>Categories</h4>
+        <a href="#" data-category="racing">Racing Games</a>
+        <a href="#" data-category="action">Action Games</a>
+        <a href="#" data-category="puzzle">Puzzle Games</a>
+        <a href="#" data-category="adventure">Adventure Games</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 PlayWorld. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

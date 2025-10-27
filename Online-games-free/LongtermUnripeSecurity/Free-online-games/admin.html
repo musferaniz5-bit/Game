@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - PlayWorld</title>
+  <link rel="stylesheet" href="/styles/admin.css">
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-container">
+      <div class="auth-card">
+        <h1>🎮 PlayWorld Admin</h1>
+        <p>Sign in to manage games</p>
+        <div class="auth-buttons">
+          <button id="googleSignInBtn" class="btn-google">
+            <span>Sign in with Google</span>
+          </button>
+          <div class="divider">or</div>
+          <form id="emailLoginForm">
+            <input type="email" id="emailInput" placeholder="Email" required class="input-field">
+            <input type="password" id="passwordInput" placeholder="Password" required class="input-field">
+            <button type="submit" class="btn-primary">Sign in with Email</button>
+          </form>
+        </div>
+        <div id="authError" class="error-message" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminPanel" class="admin-panel" style="display: none;">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>🎮 PlayWorld</h2>
+        <p>Admin Panel</p>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" data-section="dashboard">
+          <span>📊 Dashboard</span>
+        </a>
+        <a href="#games" class="nav-item" data-section="games">
+          <span>🎮 Manage Games</span>
+        </a>
+        <a href="#add-game" class="nav-item" data-section="add-game">
+          <span>➕ Add New Game</span>
+        </a>
+      </nav>
+      <button id="logoutBtn" class="btn-logout">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <section id="dashboard" class="content-section active">
+        <h1>Dashboard</h1>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🎮</div>
+            <div class="stat-info">
+              <h3 id="totalGames">0</h3>
+              <p>Total Games</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <h3 id="totalUsers">0</h3>
+              <p>Total Users</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📁</div>
+            <div class="stat-info">
+              <h3 id="totalCategories">5</h3>
+              <p>Categories</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" class="content-section">
+        <h1>Manage Games</h1>
+        <div id="gamesList" class="games-list">
+          <div class="loading-spinner"></div>
+        </div>
+      </section>
+
+      <section id="add-game" class="content-section">
+        <h1>Add New Game</h1>
+        <form id="addGameForm" class="game-form">
+          <div class="form-group">
+            <label for="gameTitle">Game Title *</label>
+            <input type="text" id="gameTitleInput" name="title" required class="input-field">
+          </div>
+
+          <div class="form-group">
+            <label for="gameCategory">Category *</label>
+            <select id="gameCategoryInput" name="category" required class="input-field">
+              <option value="">Select Category</option>
+              <option value="racing">Racing</option>
+              <option value="action">Action</option>
+              <option value="puzzle">Puzzle</option>
+              <option value="adventure">Adventure</option>
+              <option value="kids">Kids</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="gameUrl">Game URL (iframe) *</label>
+            <input type="url" id="gameUrlInput" name="url" required class="input-field" placeholder="https://example.com/game">
+          </div>
+
+          <div class="form-group">
+            <label for="gameDescription">Description *</label>
+            <textarea id="gameDescriptionInput" name="description" required class="input-field" rows="4"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="gameThumbnail">Thumbnail Image *</label>
+            <input type="file" id="gameThumbnailInput" name="thumbnail" accept="image/*" required class="input-field">
+            <div id="thumbnailPreview" class="thumbnail-preview"></div>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="gameFeaturedInput" name="featured">
+              Featured Game
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitGameBtn">Add Game</button>
+          <div id="uploadProgress" class="progress-bar" style="display: none;">
+            <div class="progress-fill"></div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>

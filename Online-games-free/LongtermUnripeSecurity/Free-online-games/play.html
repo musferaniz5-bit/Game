@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play Game - PlayWorld</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="/" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+          <span class="logo-icon">🎮</span>
+          <span class="logo-text">PlayWorld</span>
+        </a>
+      </div>
+      <div class="nav-menu">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#categories" class="nav-link">Categories</a>
+      </div>
+      <div class="nav-auth">
+        <button id="loginBtn" class="btn-login">Login</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="play-page">
+      <div class="ad-banner">
+        <div class="ad-placeholder">Google AdSense - Above Game (728x90)</div>
+      </div>
+
+      <div class="game-container">
+        <div id="gameLoading" class="game-loading">
+          <div class="loading-spinner"></div>
+          <p>Loading game...</p>
+        </div>
+        <iframe id="gameFrame" class="game-iframe" style="display: none;"></iframe>
+      </div>
+
+      <div class="game-info">
+        <h1 id="gameTitle">Game Title</h1>
+        <p id="gameDescription">Game description will appear here...</p>
+        <div class="game-category">
+          <span id="gameCategory" class="category-tag">Category</span>
+        </div>
+      </div>
+
+      <div class="ad-banner">
+        <div class="ad-placeholder">Google AdSense - Below Game (728x90)</div>
+      </div>
+
+      <div class="related-games">
+        <h2>More Games You Might Like</h2>
+        <div id="relatedGames" class="games-grid">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>PlayWorld</h3>
+        <p>Your favorite online gaming destination</p>
+      </div>
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 PlayWorld. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/play.js"></script>
+</body>
+</html>
